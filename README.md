@@ -79,15 +79,14 @@ http://localhost:5000
 
 1. Application Won't Start
    - Error: `Address already in use`
-   - Solution: 
-     ```bash
-     # Find and kill the process using the port
-     lsof -i :5000  # On MacOS/Linux
-     taskkill /F /PID <PID>  # On Windows
-     ```
-   - On macOS 12 or later, AirPlay Receiver uses port 5000. Run on another port instead:
+   - Solution: run on another port. On macOS 12 or later, AirPlay Receiver uses port 5000:
      ```bash
      flask --app app run --debug --port 5001
+     ```
+   - Or find and stop the process using the port:
+     ```bash
+     lsof -i :5000  # On MacOS/Linux
+     taskkill /F /PID <PID>  # On Windows
      ```
 
 2. Static Files Not Loading
