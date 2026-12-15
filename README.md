@@ -8,7 +8,7 @@ The application features a responsive web interface with a colorful gradient bac
 ```
 calculadora_unicornio/          # Main application directory
 ├── app.py                      # Flask application entry point with calculator logic
-├── requirements.txt            # Project dependencies (Flask 2.0.1)
+├── requirements.txt            # Project dependencies (Flask 3.1.3)
 ├── static/                     # Static assets directory
 │   └── estilo.css             # CSS styles for the unicorn theme
 └── templates/                  # HTML templates directory
@@ -17,15 +17,15 @@ calculadora_unicornio/          # Main application directory
 
 ## Usage Instructions
 ### Prerequisites
-- Python 3.6 or higher
+- Python 3.10 or higher
 - pip (Python package installer)
 
 ### Installation
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
-cd calculadora_unicornio
+git clone https://github.com/elizabethfuentes12/eli-jr-apps.git
+cd eli-jr-apps/calculadora_unicornio
 ```
 
 2. Create and activate a virtual environment:
@@ -48,10 +48,11 @@ pip install -r requirements.txt
 ```
 
 ### Quick Start
-1. Start the Flask application:
+1. Start the Flask application (listens on 127.0.0.1 only):
 ```bash
-python app.py
+flask --app app run
 ```
+   For development with auto-reload, add `--debug` (never expose debug mode to a network).
 
 2. Open your web browser and navigate to:
 ```
@@ -79,9 +80,12 @@ http://localhost:5000
 
 1. Application Won't Start
    - Error: `Address already in use`
-   - Solution: 
+   - Solution: run on another port. On macOS 12 or later, AirPlay Receiver uses port 5000:
      ```bash
-     # Find and kill the process using the port
+     flask --app app run --port 5001
+     ```
+   - Or find and stop the process using the port:
+     ```bash
      lsof -i :5000  # On MacOS/Linux
      taskkill /F /PID <PID>  # On Windows
      ```
@@ -90,9 +94,9 @@ http://localhost:5000
    - Check if the static folder is in the correct location
    - Verify file permissions
    - Clear browser cache
-   - Debug using Flask's debug mode:
-     ```python
-     app.run(debug=True)
+   - Run in Flask's debug mode:
+     ```bash
+     flask --app app run --debug
      ```
 
 ## Data Flow
