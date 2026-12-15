@@ -17,7 +17,7 @@ calculadora_unicornio/          # Main application directory
 
 ## Usage Instructions
 ### Prerequisites
-- Python 3.12 or higher
+- Python 3.10 or higher
 - pip (Python package installer)
 
 ### Installation
@@ -48,10 +48,11 @@ pip install -r requirements.txt
 ```
 
 ### Quick Start
-1. Start the Flask application:
+1. Start the Flask application (listens on 127.0.0.1 only):
 ```bash
-flask --app app run --debug
+flask --app app run
 ```
+   For development with auto-reload, add `--debug` (never expose debug mode to a network).
 
 2. Open your web browser and navigate to:
 ```
@@ -81,7 +82,7 @@ http://localhost:5000
    - Error: `Address already in use`
    - Solution: run on another port. On macOS 12 or later, AirPlay Receiver uses port 5000:
      ```bash
-     flask --app app run --debug --port 5001
+     flask --app app run --port 5001
      ```
    - Or find and stop the process using the port:
      ```bash

@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, request
 
 app = Flask(__name__)
@@ -25,4 +26,5 @@ def calculadora():
     return render_template('calculadora.html', resultado=resultado)
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    # Debug mode (Werkzeug debugger) only on request: FLASK_DEBUG=1; binds to localhost only
+    app.run(host='127.0.0.1', debug=os.environ.get('FLASK_DEBUG') == '1')
