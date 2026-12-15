@@ -8,7 +8,7 @@ The application features a responsive web interface with a colorful gradient bac
 ```
 calculadora_unicornio/          # Main application directory
 ├── app.py                      # Flask application entry point with calculator logic
-├── requirements.txt            # Project dependencies (Flask 2.0.1)
+├── requirements.txt            # Project dependencies (Flask 3.1.3)
 ├── static/                     # Static assets directory
 │   └── estilo.css             # CSS styles for the unicorn theme
 └── templates/                  # HTML templates directory
@@ -17,15 +17,15 @@ calculadora_unicornio/          # Main application directory
 
 ## Usage Instructions
 ### Prerequisites
-- Python 3.6 or higher
+- Python 3.12 or higher
 - pip (Python package installer)
 
 ### Installation
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
-cd calculadora_unicornio
+git clone https://github.com/elizabethfuentes12/eli-jr-apps.git
+cd eli-jr-apps/calculadora_unicornio
 ```
 
 2. Create and activate a virtual environment:
@@ -50,7 +50,7 @@ pip install -r requirements.txt
 ### Quick Start
 1. Start the Flask application:
 ```bash
-python app.py
+flask --app app run --debug
 ```
 
 2. Open your web browser and navigate to:
@@ -85,14 +85,18 @@ http://localhost:5000
      lsof -i :5000  # On MacOS/Linux
      taskkill /F /PID <PID>  # On Windows
      ```
+   - On macOS 12 or later, AirPlay Receiver uses port 5000. Run on another port instead:
+     ```bash
+     flask --app app run --debug --port 5001
+     ```
 
 2. Static Files Not Loading
    - Check if the static folder is in the correct location
    - Verify file permissions
    - Clear browser cache
-   - Debug using Flask's debug mode:
-     ```python
-     app.run(debug=True)
+   - Run in Flask's debug mode:
+     ```bash
+     flask --app app run --debug
      ```
 
 ## Data Flow
