@@ -43,3 +43,5 @@ def test_formulario_permite_decimales(client):
 def test_pagina_sin_imagenes_rotas(client):
     html = client.get('/').get_data(as_text=True)
     assert '<img' not in html
+    assert '🦄' in html
+    assert '🌈' in html

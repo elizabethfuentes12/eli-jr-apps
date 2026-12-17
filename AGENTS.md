@@ -20,7 +20,7 @@ flask --app app run --port 5001     # or: python app.py (port 5000)
 Tests: `pip install pytest && python -m pytest` (run inside `calculadora_unicornio/`; pytest is not in requirements.txt). No build, no deploy. No env vars or accounts required.
 
 ## Conventions
-- Python 3.10+ (required by click 8.5.1). Verified on 3.10 and 3.11.
+- Python 3.10+ (required by click 8.5.1).
 - Debug mode is off by default. `python app.py` enables it only with `FLASK_DEBUG=1` and always binds 127.0.0.1. Never run with `host=0.0.0.0` and debug.
 - macOS 12+ AirPlay Receiver uses port 5000; use `--port 5001`.
 
