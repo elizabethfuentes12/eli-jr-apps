@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Calculadora Unicornio</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
 </head>
@@ -11,8 +12,8 @@
         <div class="calculadora">
             <form method="POST">
                 <div class="numeros">
-                    <input type="number" name="numero1" placeholder="Primer número" required>
-                    <input type="number" name="numero2" placeholder="Segundo número" required>
+                    <input type="number" step="any" name="numero1" placeholder="Primer número" required>
+                    <input type="number" step="any" name="numero2" placeholder="Segundo número" required>
                 </div>
                 
                 <div class="operaciones">
@@ -30,8 +31,8 @@
         </div>
         
         <div class="unicornios">
-            <img src="{{ url_for('static', filename='unicornio.png') }}" alt="Unicornio" class="unicornio-img">
-            <img src="{{ url_for('static', filename='arcoiris.png') }}" alt="Arcoiris" class="arcoiris-img">
+            <span class="unicornio-emoji" role="img" aria-label="Unicornio">🦄</span>
+            <span class="arcoiris-emoji" role="img" aria-label="Arcoiris">🌈</span>
         </div>
     </div>
 </body>

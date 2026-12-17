@@ -109,16 +109,14 @@ button:hover {
     pointer-events: none;
 }
 
-.unicornio-img {
-    width: 100px;
-    height: auto;
+.unicornio-emoji {
+    font-size: 100px;
 }
 
-.arcoiris-img {
+.arcoiris-emoji {
     position: absolute;
     top: -40px;
     left: -60px;
-    width: 150px;
-    height: auto;
+    font-size: 150px;
     transform: rotate(-30deg);
 }

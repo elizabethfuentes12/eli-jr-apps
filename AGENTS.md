@@ -7,6 +7,8 @@
 - `calculadora_unicornio/app.py`: single route `/` (GET/POST).
 - `calculadora_unicornio/templates/calculadora.html`, `static/estilo.css`.
 - `calculadora_unicornio/requirements.txt`: Flask 3.1.3 plus pinned transitive deps.
+- `calculadora_unicornio/tests/test_app.py`: pytest tests for `/`.
+- `LICENSE`: MIT-0.
 
 ## Commands
 ```bash
@@ -15,7 +17,7 @@ python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 flask --app app run --port 5001     # or: python app.py (port 5000)
 ```
-No tests, no build, no deploy. No env vars or accounts required.
+Tests: `pip install pytest && python -m pytest` (run inside `calculadora_unicornio/`; pytest is not in requirements.txt). No build, no deploy. No env vars or accounts required.
 
 ## Conventions
 - Python 3.10+ (required by click 8.5.1). Verified on 3.10 and 3.11.
@@ -24,4 +26,4 @@ No tests, no build, no deploy. No env vars or accounts required.
 
 ## State
 - Flask 2.0.1 -> 3.1.3 so the app starts again; transitive deps pinned.
-- Known gap: non-numeric form input returns HTTP 500 (`float()` not guarded).
+- Invalid, empty, NaN and infinite input shows a message instead of HTTP 500. Overflowing results show a message instead of `inf`.
